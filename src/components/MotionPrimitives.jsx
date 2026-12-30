@@ -3,13 +3,13 @@ import { motion, useInView } from 'motion/react';
 
 export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
-export function Reveal({ children, delay = 0, y = 26, className = '' }) {
+export function Reveal({ children, delay = 0, y = 20, className = '' }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0.85, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.6, delay, ease: EASE_OUT_EXPO }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.5, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}
@@ -17,12 +17,12 @@ export function Reveal({ children, delay = 0, y = 26, className = '' }) {
   );
 }
 
-export function StaggerContainer({ children, className = '', stagger = 0.08, delayChildren = 0.05 }) {
+export function StaggerContainer({ children, className = '', stagger = 0.045, delayChildren = 0.02 }) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         visible: {
@@ -39,16 +39,16 @@ export function StaggerContainer({ children, className = '', stagger = 0.08, del
   );
 }
 
-export function StaggerItem({ children, className = '', y = 22 }) {
+export function StaggerItem({ children, className = '', y = 18 }) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y, scale: 0.98 },
+        hidden: { opacity: 0.8, y, scale: 0.97 },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
-          transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+          transition: { duration: 0.45, ease: EASE_OUT_EXPO },
         },
       }}
       className={className}
@@ -58,10 +58,11 @@ export function StaggerItem({ children, className = '', y = 22 }) {
   );
 }
 
-export function AnimatedNumber({ value, suffix = '', prefix = '', duration = 1100 }) {
+export function AnimatedNumber({ value, suffix = '', prefix = '', duration = 750 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const [display, setDisplay] = useState(0);
+  const inView = useInView(ref, { once: true, amount: 'some' });
+  const startVal = Math.round(value * 0.78);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!inView) return;
@@ -71,7 +72,7 @@ export function AnimatedNumber({ value, suffix = '', prefix = '', duration = 110
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(eased * value));
+      setDisplay(Math.round(startVal + (value - startVal) * eased));
       if (progress < 1) {
         rafId = requestAnimationFrame(tick);
       }
@@ -79,7 +80,7 @@ export function AnimatedNumber({ value, suffix = '', prefix = '', duration = 110
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [inView, value, duration]);
+  }, [inView, value, startVal, duration]);
 
   return (
     <span ref={ref} className="tnum">

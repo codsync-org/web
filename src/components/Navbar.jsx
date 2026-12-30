@@ -50,13 +50,6 @@ export default function Navbar() {
             </button>
             <button
               type="button"
-              onClick={() => handleSectionLink('platforms')}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-elevated hover:text-ink"
-            >
-              Platforms
-            </button>
-            <button
-              type="button"
               onClick={() => handleSectionLink('screens')}
               className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-elevated hover:text-ink"
             >
@@ -146,17 +139,17 @@ export default function Navbar() {
               </button>
               <button
                 type="button"
-                onClick={() => handleSectionLink('platforms')}
-                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-muted hover:bg-elevated hover:text-ink"
-              >
-                Platforms
-              </button>
-              <button
-                type="button"
                 onClick={() => handleSectionLink('screens')}
                 className="rounded-lg px-3 py-2 text-left text-sm font-medium text-muted hover:bg-elevated hover:text-ink"
               >
                 Screenshots
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSectionLink('verification')}
+                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-muted hover:bg-elevated hover:text-ink"
+              >
+                Verification
               </button>
             </>
           ) : (
