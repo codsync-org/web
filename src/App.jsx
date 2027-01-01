@@ -8,6 +8,7 @@ import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import SupportPage from './pages/SupportPage';
 import AdminPage from './pages/AdminPage';
+import AdminLoginPage from './pages/AdminLoginPage';
 
 const PAGE_TITLES = {
   '/': 'CodSync — All Your Coding Profiles & Contests, Synced',
@@ -15,6 +16,7 @@ const PAGE_TITLES = {
   '/terms': 'Terms of Service — CodSync',
   '/support': 'Support — CodSync',
   '/admin': 'Admin Portal — CodSync',
+  '/admin/login': 'Admin Sign In — CodSync',
 };
 
 function ScrollAndTitleManager() {
@@ -48,6 +50,7 @@ function AppShell() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/support" element={<SupportPage />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>

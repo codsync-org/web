@@ -1,5 +1,3 @@
-export const DEFAULT_API_BASE = 'https://server-gnc4.onrender.com';
-
 export const PLATFORM_LABELS = {
   LEETCODE: { short: 'LC', name: 'LeetCode', color: '#ffa116' },
   CODEFORCES: { short: 'CF', name: 'Codeforces', color: '#60a5fa' },
