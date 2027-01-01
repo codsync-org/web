@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { clearAdminSession, fetchAdminUsers, loadAdminSession } from '../api/adminClient';
-import { PLATFORM_LABELS, SAMPLE_ADMIN_DATA } from '../data/adminData';
+import { PLATFORM_LABELS } from '../data/adminData';
 import { exportUsersToCsv, formatDateTime } from '../utils/adminFormat';
 import AdminSidebar from '../components/admin/AdminSidebar';
 import AdminKpiGrid from '../components/admin/AdminKpiGrid';
@@ -13,17 +13,13 @@ import AdminUserDrawer from '../components/admin/AdminUserDrawer';
 
 export default function AdminPage() {
   const navigate = useNavigate();
-  const location = useLocation();
   const { theme, toggleTheme, showToast } = useApp();
 
-  const initialSession = loadAdminSession();
-  const isDemo = !initialSession.token && Boolean(location.state?.demo);
-
-  const [session, setSession] = useState(initialSession);
+  const [session, setSession] = useState(() => loadAdminSession());
   const [section, setSection] = useState('users');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const [data, setData] = useState(() => (isDemo ? SAMPLE_ADMIN_DATA : null));
+  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -61,14 +57,14 @@ export default function AdminPage() {
   );
 
   useEffect(() => {
-    if (!session.token && !isDemo) {
+    if (!session.token) {
       navigate('/admin/login', { replace: true });
       return;
     }
-    if (session.token && !data) {
+    if (!data) {
       loadLiveUsers(session.token);
     }
-  }, [session.token, isDemo, data, loadLiveUsers, navigate]);
+  }, [session.token, data, loadLiveUsers, navigate]);
 
   const allUsers = useMemo(() => data?.users ?? [], [data]);
   const summary = useMemo(
@@ -169,7 +165,7 @@ export default function AdminPage() {
     showToast(`Exported ${filteredUsers.length} user records to CSV.`);
   };
 
-  if (!session.token && !isDemo) {
+  if (!session.token) {
     return null;
   }
 
@@ -179,7 +175,6 @@ export default function AdminPage() {
         section={section}
         onSelectSection={setSection}
         summary={summary}
-        isDemo={isDemo}
         adminEmail={session.email}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -216,16 +211,14 @@ export default function AdminPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            {!isDemo && (
-              <button
-                type="button"
-                onClick={() => loadLiveUsers(session.token)}
-                disabled={loading}
-                className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-brand disabled:opacity-60"
-              >
-                {loading ? 'Refreshing...' : '↻ Refresh'}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => loadLiveUsers(session.token)}
+              disabled={loading}
+              className="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:border-brand disabled:opacity-60"
+            >
+              {loading ? 'Refreshing...' : '↻ Refresh'}
+            </button>
             <button
               type="button"
               onClick={handleExportCsv}

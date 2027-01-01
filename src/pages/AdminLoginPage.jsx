@@ -9,7 +9,7 @@ export default function AdminLoginPage() {
   const navigate = useNavigate();
   const { theme, toggleTheme } = useApp();
 
-  const [email, setEmail] = useState(() => loadAdminSession().email || 'mohitxdev@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="mohitxdev@gmail.com"
+              placeholder="Enter admin email"
               className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
             />
           </div>
@@ -131,16 +131,6 @@ export default function AdminLoginPage() {
             {loading ? 'Signing in...' : 'Sign In to Dashboard'}
           </button>
         </form>
-
-        <div className="mt-5 border-t border-line-soft pt-4">
-          <button
-            type="button"
-            onClick={() => navigate('/admin', { state: { demo: true } })}
-            className="w-full rounded-xl border border-line bg-elevated/60 px-4 py-2.5 text-xs font-semibold text-muted transition hover:border-brand-line hover:text-ink"
-          >
-            Preview Dashboard Layout (Sample Data)
-          </button>
-        </div>
       </motion.div>
 
       <div className="text-center text-xs text-muted">© 2026 CodSync · Admin Portal</div>

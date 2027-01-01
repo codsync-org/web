@@ -41,7 +41,6 @@ export default function AdminSidebar({
   section,
   onSelectSection,
   summary,
-  isDemo,
   adminEmail,
   theme,
   onToggleTheme,
@@ -107,27 +106,14 @@ export default function AdminSidebar({
         <div className="mt-6 rounded-xl border border-line-soft bg-bg/70 p-3">
           <div className="flex items-center justify-between text-[11px] font-semibold">
             <span className="text-muted">Session</span>
-            <span className={isDemo ? 'text-brand' : 'text-success'}>
-              {isDemo ? '● Sample' : '● Live API'}
-            </span>
+            <span className="text-success">● Live API</span>
           </div>
           <div className="mt-1 truncate font-mono text-[10px] text-ink" title={adminEmail || webConfig.apiUrl}>
-            {isDemo ? 'Preview dataset' : adminEmail || 'Admin'}
+            {adminEmail || 'Admin'}
           </div>
-          {!isDemo && (
-            <div className="mt-0.5 truncate font-mono text-[10px] text-muted" title={webConfig.apiUrl}>
-              {webConfig.apiUrl}
-            </div>
-          )}
-          {isDemo && (
-            <button
-              type="button"
-              onClick={onSignOut}
-              className="mt-2.5 w-full rounded-lg border border-brand-line bg-brand-soft py-1.5 text-[11px] font-bold text-brand-strong transition hover:bg-brand hover:text-[#121214]"
-            >
-              Sign In Live
-            </button>
-          )}
+          <div className="mt-0.5 truncate font-mono text-[10px] text-muted" title={webConfig.apiUrl}>
+            {webConfig.apiUrl}
+          </div>
         </div>
       </div>
 
@@ -156,7 +142,7 @@ export default function AdminSidebar({
           onClick={onSignOut}
           className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-danger transition hover:bg-danger/10"
         >
-          <span>{isDemo ? 'Exit preview' : 'Sign out'}</span>
+          <span>Sign out</span>
           <span>⇥</span>
         </button>
       </div>
