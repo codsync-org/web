@@ -7,12 +7,14 @@ import HomePage from './pages/HomePage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import SupportPage from './pages/SupportPage';
+import AdminPage from './pages/AdminPage';
 
 const PAGE_TITLES = {
   '/': 'CodSync — All Your Coding Profiles & Contests, Synced',
   '/privacy': 'Privacy Policy — CodSync',
   '/terms': 'Terms of Service — CodSync',
   '/support': 'Support — CodSync',
+  '/admin': 'Admin Portal — CodSync',
 };
 
 function ScrollAndTitleManager() {
@@ -34,22 +36,32 @@ function ScrollAndTitleManager() {
   return null;
 }
 
+function AppShell() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
+
+  return (
+    <div className="min-h-screen bg-bg text-ink">
+      {!isAdmin && <Navbar />}
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/support" element={<SupportPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
         <BrowserRouter>
           <ScrollAndTitleManager />
-          <div className="min-h-screen bg-bg text-ink">
-            <Navbar />
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/support" element={<SupportPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </div>
+          <AppShell />
         </BrowserRouter>
       </AppProvider>
     </MotionConfig>

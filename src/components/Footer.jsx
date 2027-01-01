@@ -33,6 +33,10 @@ export default function Footer({ showBrandBadge = false }) {
           <Link to="/support" className="text-muted transition hover:text-ink">
             Support
           </Link>
+          <span aria-hidden="true" className="text-line">·</span>
+          <Link to="/admin" className="text-muted transition hover:text-brand">
+            Admin Portal
+          </Link>
         </div>
       </div>
     </footer>
